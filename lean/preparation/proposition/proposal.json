@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For an arbitrary preorder $\\tau$ on $[n]$, write $\\operatorname{Ehr}(Q_\\tau,t)=\\sum_{i=0}^n c_i t^i(1+t)^{n-i}$. Find a direct, natural combinatorial interpretation of the nonnegative integers $n!c_i$ for all $0\\le i\\le n$.",
+      "id": "preorder",
+      "lean_fragment": "  ∀ (n : Nat) (τ : Fin n → Fin n → Prop), (∀ x, τ x x) →\n    (∀ x y z, τ x y → τ y z → τ x z) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $U(x)=\\{y:x\\preceq_\\tau y\\}$, $\\Delta^0_I=\\operatorname{conv}(\\{0\\}\\cup\\{e_j:j\\in I\\})$ and $Q_\\tau=\\sum_{x\\in[n]}\\Delta^0_{U(x)}$.",
+      "id": "lattice-count",
+      "lean_fragment": "def thawinrakIdeal {n : Nat} (τ : Fin n → Fin n → Prop) (I : Fin n → Fin 2) : Prop :=\n  ∀ x y, τ x y → I y = 1 → I x = 1\n\n/-- Count integer points of `t Qτ` by the order-ideal inequalities of §2.2.\nThe ideal `[n]` bounds every coordinate by `n * t`. -/\nnoncomputable def thawinrakEhrhartCount {n : Nat} (τ : Fin n → Fin n → Prop) (t : Nat) : Nat := by\n  classical\n  exact ((thawinrakVectors (n * t + 1) n).filter fun point => decide (\n    ∀ I : Fin n → Fin 2, thawinrakIdeal τ I →\n      let members := (List.finRange n).filter fun j => I j == 1\n      (members.map fun j => (point j).val).sum ≤ t * members.length)).length",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Choose block names $H\\subseteq[n]$ and positive integers $k_x$ for $x\\in H$. For every $A\\subseteq H$ require $\\sum_{x\\in A}k_x\\le |\\{y\\notin H:\\exists x\\in A,\\ x\\preceq_\\tau y\\}|$.",
+      "id": "admissible-blocks",
+      "lean_fragment": "def thawinrakSizesAdmissible {n : Nat} (τ : Fin n → Fin n → Prop)\n    (sizes : Fin n → Fin (n + 1)) : Prop := by\n  classical\n  exact (∀ x, (sizes x).val = 0 ∨ 2 ≤ (sizes x).val) ∧\n    ((List.finRange n).map fun x => (sizes x).val).sum ≤ n ∧\n    ∀ A : Fin n → Fin 2, (∀ x, A x = 1 → 0 < (sizes x).val) →\n      let names := (List.finRange n).filter fun x => A x == 1\n      let neighbors := (List.finRange n).filter fun y => decide (\n        (sizes y).val = 0 ∧ ∃ x, A x = 1 ∧ τ x y)\n      (names.map fun x => (sizes x).val - 1).sum ≤ neighbors.length",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Partition the $n$ labels into named blocks of sizes $k_x+1$ and an ordered list of the remaining labels. In each block set aside the smallest label, distinguish one of the other labels, and permute those still left in the block.",
+      "id": "labelled-blocks",
+      "lean_fragment": "def thawinrakDecoration {n : Nat} (sizes : Fin n → Fin (n + 1))\n    (word : Fin n → Fin n) (marks : Fin n → Fin (n + 1)) : Prop :=\n  Function.Injective word ∧\n    (∀ x j : Fin n, thawinrakBlockStart sizes x ≤ j.val →\n      j.val < thawinrakBlockStart sizes x + (sizes x).val →\n      ∃ first : Fin n, first.val = thawinrakBlockStart sizes x ∧ word first ≤ word j) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Give each cycle $C$ a mark in $\\{0,\\ldots,|C|\\}$. The statistic is $|H|$ plus the sum of the marks.",
+      "id": "cycle-statistic",
+      "lean_fragment": "    (∀ j : Fin n, (∀ x, ¬ thawinrakCycleStart sizes word x j) → marks j = 0) ∧\n    ∀ x j, thawinrakCycleStart sizes word x j →\n      (marks j).val ≤ thawinrakCycleLength sizes word x j\n\ndef thawinrakStatistic {n : Nat} (sizes marks : Fin n → Fin (n + 1)) : Nat :=\n  ((List.finRange n).filter fun x => decide (0 < (sizes x).val)).length +\n    ((List.finRange n).map fun j => (marks j).val).sum",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The target asserts that the number with statistic $i$ is $n!c_i$, expressed as a magic-basis identity at every integral dilation.",
+      "id": "magic-basis-identity",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (n : Nat) (τ : Fin n → Fin n → Prop), (∀ x, τ x x) →\n    (∀ x y z, τ x y → τ y z → τ x z) →\n    ∀ t : Nat,\n      ((List.range n).map fun j => j + 1).prod * thawinrakEhrhartCount τ t =\n        ((List.finRange (n + 1)).map fun i =>\n          thawinrakObjectCount τ i.val * t ^ i.val * (1 + t) ^ (n - i.val)).sum",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3ba0982cbb86f91e986b76fa6f41c3db87d3e49b",
+  "reading": {
+    "en": {
+      "contribution": "Verify that the fixed objects built from admissible named blocks, distinguished labels and marked permutation cycles have exactly the requisite statistic fibres. The identity accounts for every coefficient using one model for each preorder.",
+      "credit": "Warut Thawinrak posed the first request of Problem 6.4. Corollary 1.2 establishes positivity, and equations (35), (37) and (38) supply the ingredients for this labelled-block model. The paper credits Avila, Ferroni and Morales for the linear-chain interpretation.",
+      "motivation": "Problem 6.4 asks for a direct combinatorial interpretation of every factorial-scaled magic coefficient for an arbitrary preorder polytope. The linear-chain case has a lucky-statistic interpretation on parking functions.",
+      "statement": "For an arbitrary preorder $\\tau$ on $[n]$, write $\\operatorname{Ehr}(Q_\\tau,t)=\\sum_{i=0}^n c_i t^i(1+t)^{n-i}$. Find a direct, natural combinatorial interpretation of the nonnegative integers $n!c_i$ for all $0\\le i\\le n$. For instance, find a natural statistic on a subset of the $\\tau$-parking words $W_\\tau$ whose value-$i$ fibre has size $n!c_i$. This is the first request in Problem 6.4.",
+      "title": "Thawinrak Problem 6.4 on combinatorial interpretations of preorder polytope magic coefficients"
+    },
+    "zh": {
+      "contribution": "核实由可行具名块、区别标号与带标记置换循环构成的对象，其统计量各取值类的基数与对应魔术系数乘以阶乘相等。每个预序使用同一模型同时解释所有系数。",
+      "credit": "首问由 Warut Thawinrak 提出，推论 1.2 证明魔术正性，式 (35)、(37)、(38) 提供本分块构造所用的恒等式。论文把线性链情形的停车函数解释归于 Avila、Ferroni 和 Morales。",
+      "motivation": "Thawinrak 在问题 6.4 中要求直接解释任意预序多面体乘以维数阶乘后的所有魔术系数。论文以线性链情形的停车函数 lucky 统计量为先例。",
+      "statement": "设 $\\tau$ 是 $[n]$ 上的任意预序，将 $Q_\\tau$ 的 Ehrhart 多项式写成 $\\operatorname{Ehr}(Q_\\tau,t)=\\sum_{i=0}^n c_i t^i(1+t)^{n-i}$。为所有 $0\\le i\\le n$ 的非负整数 $n!c_i$ 给出直接、自然的组合解释。例如，可在 $\\tau$-停车词集合 $W_\\tau$ 的一个子集上构造自然统计量，使取值为 $i$ 的词恰有 $n!c_i$ 个。这是问题 6.4 的第一问。",
+      "title": "Thawinrak 问题 6.4 中预序多面体魔术系数的组合解释"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-083125-F0F2-ThawinrakPreorderPolytopeMagicCoefficients",
+  "review_scope": {
+    "boundary_cases": "The empty ground set and the zero dilate each give a singleton lattice count. Empty block support yields n! index-zero objects, a two-label block has an empty cycle tail, and the index endpoints are both included.",
+    "correspondence": {
+      "conclusion": "For each preorder, the scaled lattice count at every natural dilation equals the magic-basis evaluation with the fixed fibre counts as its coefficients.",
+      "correspondence": "The finite filter gives the exact lattice count and the block and cycle encodings give unique representatives of the stated objects. Polynomial uniqueness converts the evaluation equality into the coefficient equalities for all indices.",
+      "definitions": "Equation (2) defines Qτ as the sum of the simplices of the principal upper filters. The order-ideal description on page 6 yields the lattice count. The frozen object model uses positive draconian excess sizes and marked permutation cycles.",
+      "hypotheses": "The target requires a finite reflexive and transitive relation and evaluates at every natural dilation. The Hall tests determine eligible objects from the preorder and do not restrict which preorders are quantified.",
+      "reviewer": "site-review-7yINj41kBW5kOwhOEbxM8hJovx3dr3TD1OCiTN8NaqM",
+      "scope": "The fixed construction addresses the first request for Qτ. The author gives parking words as an example. A proof answers the first request with this construction, and a counterexample would rule out this construction. The requests for Qτ(1,v) and P_G+[0,1]^n concern wider families.",
+      "source_statement": "Warut Thawinrak, arXiv:2612.13314v1, page 25, Problem 6.4 first requests a direct, natural combinatorial interpretation of n!c_i for every index in the magic expansion of Qτ. A statistic on a subset of Wτ is one example."
+    },
+    "dependencies": "The target imports Mathlib.Init. The correspondence uses the order-ideal description in §2.2, the draconian inequalities, uniqueness of a polynomial from its natural evaluations, and the unit triangular magic basis. Equations (35), (37) and (38) support the written proof route.",
+    "domains": "Fin n indexes the preorder and the labels. Subsets are finite indicators, lattice points are bounded natural-coordinate vectors, and mark values and their fibres are counted in natural numbers.",
+    "nonvacuity": "The equality preorder gives the cube and the empty block choice is always admitted. A two-label chain also admits a block of size two, so the identity relates positive-index fibres to the corresponding coefficients.",
+    "preparer": "site-publication-3ba0982cbb86f91e986b76fa6f41c3db87d3e49b",
+    "reviewer": "site-review-7yINj41kBW5kOwhOEbxM8hJovx3dr3TD1OCiTN8NaqM",
+    "source_sha256": "efe8791127cbf69142f7cbe2fd75b936253a292e02e9590a82da6c4766345005",
+    "target_digest": "e2d2264570e36f2f371f8742c28d0c5fb7afe9c33ac795c6fe2f425f39b1bded"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Warut Thawinrak"
+    ],
+    "locator": "§6, Problem 6.4, first request for the preorder polytope Qτ, printed and PDF p. 25",
+    "path": "README.md",
+    "prior_credit": "Thawinrak poses the general question in the cited version. His Corollary 1.2 establishes positivity for these polytopes. Problem 6.4 credits N. Avila, L. Ferroni and A. H. Morales for the lucky-statistic interpretation in the linear-chain case. The present labelled-block construction uses Thawinrak’s Lemma 4.7, equation (37) and Proposition 4.11.",
+    "revision": "3ba0982cbb86f91e986b76fa6f41c3db87d3e49b",
+    "sha256": "efe8791127cbf69142f7cbe2fd75b936253a292e02e9590a82da6c4766345005"
+  },
+  "source_digest": "efe8791127cbf69142f7cbe2fd75b936253a292e02e9590a82da6c4766345005",
+  "sources": {
+    "README.md": {
+      "sha256": "efe8791127cbf69142f7cbe2fd75b936253a292e02e9590a82da6c4766345005"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Init\n\n/-- List each vector in `Fin d` of length `n` once, by its first entry and tail. -/\ndef thawinrakVectors (d : Nat) : (n : Nat) → List (Fin n → Fin d)\n  | 0 => [fun i => Fin.elim0 i]\n  | n + 1 => (List.finRange d).flatMap fun head =>\n      (thawinrakVectors d n).map fun tail => Fin.cases head tail\n\ndef thawinrakIdeal {n : Nat} (τ : Fin n → Fin n → Prop) (I : Fin n → Fin 2) : Prop :=\n  ∀ x y, τ x y → I y = 1 → I x = 1\n\n/-- Count integer points of `t Qτ` by the order-ideal inequalities of §2.2.\nThe ideal `[n]` bounds every coordinate by `n * t`. -/\nnoncomputable def thawinrakEhrhartCount {n : Nat} (τ : Fin n → Fin n → Prop) (t : Nat) : Nat := by\n  classical\n  exact ((thawinrakVectors (n * t + 1) n).filter fun point => decide (\n    ∀ I : Fin n → Fin 2, thawinrakIdeal τ I →\n      let members := (List.finRange n).filter fun j => I j == 1\n      (members.map fun j => (point j).val).sum ≤ t * members.length)).length\n\n/-- The first position in a block, with blocks ordered by their names. -/\ndef thawinrakBlockStart {n : Nat} (sizes : Fin n → Fin (n + 1)) (x : Fin n) : Nat :=\n  (((List.finRange n).filter fun y => decide (y < x)).map fun y => (sizes y).val).sum\n\ndef thawinrakInTail {n : Nat} (sizes : Fin n → Fin (n + 1)) (x j : Fin n) : Prop :=\n  let start := thawinrakBlockStart sizes x\n  start + 2 ≤ j.val ∧ j.val < start + (sizes x).val\n\n/-- Open a cycle at each record minimum of the tail. This writes each cycle with\nits smallest label first and lists the cycles in decreasing order of their minima. -/\ndef thawinrakCycleStart {n : Nat} (sizes : Fin n → Fin (n + 1))\n    (word : Fin n → Fin n) (x j : Fin n) : Prop :=\n  thawinrakInTail sizes x j ∧\n    ∀ k, thawinrakInTail sizes x k → k < j → word j < word k\n\nnoncomputable def thawinrakCycleLength {n : Nat} (sizes : Fin n → Fin (n + 1))\n    (word : Fin n → Fin n) (x j : Fin n) : Nat := by\n  classical\n  exact ((List.finRange n).filter fun k => decide (\n    thawinrakInTail sizes x k ∧ j ≤ k ∧\n      ∀ l, j < l → l ≤ k → ¬ thawinrakCycleStart sizes word x l)).length\n\n/-- The nonempty blocks have size at least two. Their excess sizes satisfy Hall's\ninequalities using the upper neighbors outside the set of nonempty block names. -/\ndef thawinrakSizesAdmissible {n : Nat} (τ : Fin n → Fin n → Prop)\n    (sizes : Fin n → Fin (n + 1)) : Prop := by\n  classical\n  exact (∀ x, (sizes x).val = 0 ∨ 2 ≤ (sizes x).val) ∧\n    ((List.finRange n).map fun x => (sizes x).val).sum ≤ n ∧\n    ∀ A : Fin n → Fin 2, (∀ x, A x = 1 → 0 < (sizes x).val) →\n      let names := (List.finRange n).filter fun x => A x == 1\n      let neighbors := (List.finRange n).filter fun y => decide (\n        (sizes y).val = 0 ∧ ∃ x, A x = 1 ∧ τ x y)\n      (names.map fun x => (sizes x).val - 1).sum ≤ neighbors.length\n\n/-- Use a permutation to encode the blocks and the final ordered list of unused\nlabels. Each block starts with its least label, followed by a distinguished label.\nOnly the first position of a tail cycle carries its mark, from zero to its length. -/\ndef thawinrakDecoration {n : Nat} (sizes : Fin n → Fin (n + 1))\n    (word : Fin n → Fin n) (marks : Fin n → Fin (n + 1)) : Prop :=\n  Function.Injective word ∧\n    (∀ x j : Fin n, thawinrakBlockStart sizes x ≤ j.val →\n      j.val < thawinrakBlockStart sizes x + (sizes x).val →\n      ∃ first : Fin n, first.val = thawinrakBlockStart sizes x ∧ word first ≤ word j) ∧\n    (∀ j : Fin n, (∀ x, ¬ thawinrakCycleStart sizes word x j) → marks j = 0) ∧\n    ∀ x j, thawinrakCycleStart sizes word x j →\n      (marks j).val ≤ thawinrakCycleLength sizes word x j\n\ndef thawinrakStatistic {n : Nat} (sizes marks : Fin n → Fin (n + 1)) : Nat :=\n  ((List.finRange n).filter fun x => decide (0 < (sizes x).val)).length +\n    ((List.finRange n).map fun j => (marks j).val).sum\n\nnoncomputable def thawinrakObjectCount {n : Nat} (τ : Fin n → Fin n → Prop) (i : Nat) : Nat := by\n  classical\n  exact (((thawinrakVectors (n + 1) n).filter fun sizes =>\n    decide (thawinrakSizesAdmissible τ sizes)).map fun sizes =>\n      ((thawinrakVectors n n).map fun word =>\n        ((thawinrakVectors (n + 1) n).filter fun marks => decide (\n          thawinrakDecoration sizes word marks ∧ thawinrakStatistic sizes marks = i)).length).sum).sum\n\n/-- A concrete combinatorial interpretation for Problem 6.4 on `Qτ`. The\nevaluations at all natural dilations determine the magic coefficients uniquely. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : Nat) (τ : Fin n → Fin n → Prop), (∀ x, τ x x) →\n    (∀ x y z, τ x y → τ y z → τ x z) →\n    ∀ t : Nat,\n      ((List.range n).map fun j => j + 1).prod * thawinrakEhrhartCount τ t =\n        ((List.finRange (n + 1)).map fun i =>\n          thawinrakObjectCount τ i.val * t ^ i.val * (1 + t) ^ (n - i.val)).sum\n",
+    "state": "preparing",
+    "target_digest": "e2d2264570e36f2f371f8742c28d0c5fb7afe9c33ac795c6fe2f425f39b1bded"
+  },
+  "target_id": "proposition"
+}
