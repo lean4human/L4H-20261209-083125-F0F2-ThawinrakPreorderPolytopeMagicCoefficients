@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The finite domain includes the empty relation at n = 0, where the empty Minkowski sum is the origin. At n = 1 the single preorder gives the unit interval.",
+      "clause": "preorder",
+      "conclusion": "Each admissible relation gives the polytope formed by its principal upper-filter simplices, so the subsequent identity is required throughout the family of the first request.",
+      "definitions": "Reflexivity and transitivity are the two displayed conditions. Both directions of a relation between distinct labels are compatible with the preorder definition.",
+      "dependencies": "The source domain is fixed by equation (2) and §2.2 on pages 2 and 6. Fin n and the pointwise relation predicates give the corresponding Lean domain.",
+      "hypotheses": "The target assumes reflexivity at every label and transitivity on every triple. Antisymmetry, totality and label-compatibility are unnecessary for the family in equation (2).",
+      "nonvacuity": "Equality of labels defines a preorder for every n and gives the unit cube. The full relation also qualifies and gives n times the full coordinate simplex.",
+      "quantifiers": "Lean quantifies over every natural n and every binary Prop-valued relation on Fin n. Relabelling x by x+1 identifies the Lean labels with the paper’s [n].",
+      "scope_and_credit": "Warut Thawinrak poses Problem 6.4. Athanasiadis and Chapoton introduced the underlying preorder polytopes, as credited on page 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty ideal gives an inequality 0 ≤ 0. At t = 0 the full-ideal test forces the origin, and the unique empty vector is counted when n = 0.",
+      "clause": "lattice-count",
+      "conclusion": "The whole ground set is an ideal, so each nonnegative lattice coordinate is bounded by nt. Recursive enumeration by first coordinate and tail lists each such vector once and gives the required Ehrhart evaluation.",
+      "definitions": "A Fin 2 indicator represents each subset once, and the ideal predicate closes membership downwards along τ x y. The inequality sums the nonnegative coordinates on that ideal.",
+      "dependencies": "The identification uses the paper’s order-ideal description on page 6 and its Ehrhart convention on page 1. The bound and enumeration use nonnegative coordinates and list finiteness.",
+      "hypotheses": "Section 2.2 describes Qτ by the bounds |I| on ideal sums. For positive t, multiplying these bounds by t gives exactly the corresponding dilated region.",
+      "nonvacuity": "The origin always passes. For the equality preorder every singleton is an ideal, so the filter counts the (t+1)^n lattice points of the dilated cube.",
+      "quantifiers": "For each admissible preorder and natural dilation t, the filter ranges over every vector with coordinates 0 through nt and checks every order ideal.",
+      "scope_and_credit": "The README’s Minkowski sum is equation (2). The order-ideal encoding represents that same Qτ and supplies the lattice-point side of the imported identity.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When H is empty, every size is zero and the empty-subset test holds. A block of size two has excess one and requires an upper neighbor outside H.",
+      "clause": "admissible-blocks",
+      "conclusion": "The nonempty choices are exactly the positive draconian vectors of the bipartite graph B_H in equation (37). Each choice occurs once, independently of the number of matchings realizing it.",
+      "definitions": "A positive size is k_x+1 with k_x ≥ 1. The right-hand count takes labels outside H that are upper neighbors of at least one name in A under τ x y.",
+      "dependencies": "Definition 2.3, equation (11), and the definition B_H = G_τ[H,Hᶜ] on pages 5 and 12 identify the inequalities with the paper’s index set.",
+      "hypotheses": "The test sums the excess sizes on A. With A = H it bounds their sum by n−|H| and therefore forces the total of the block sizes to be at most n.",
+      "nonvacuity": "For the two-element chain its lower label can name a size-two block. For the equality preorder all labels outside H fail the upper-neighbor test, leaving H empty.",
+      "quantifiers": "Lean ranges over one size vector per possible block-name set and size assignment, then tests every indicator A whose support lies in the positive-size set H.",
+      "scope_and_credit": "Thawinrak supplies the draconian expansion in equation (37). The reviewed construction uses its index vectors to prescribe named block sizes.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A size-two block uses both labels at its first two positions and has empty tail. With no blocks the entire word is the ordered remainder.",
+      "clause": "labelled-blocks",
+      "conclusion": "Writing each tail permutation in its canonical cycle form and appending the remainder gives a unique word for every object. The intervals and their first two positions recover the label data.",
+      "definitions": "Prefix sums in increasing block-name order cut the permutation into disjoint named intervals, followed by the ordered remainder. The second position designates the distinguished label.",
+      "dependencies": "The block intervals use the prefix sum in thawinrakBlockStart. Counting choices uses the multinomial allocation of labels and the order on the unused labels.",
+      "hypotheses": "Every occupied interval has size at least two, and their total length is at most n. The condition on the first position places the unique least label first.",
+      "nonvacuity": "For fixed admissible sizes, disjoint labelled blocks exist by the total-size bound. The empty choice gives every permutation and hence n! ordered remainders.",
+      "quantifiers": "For each admissible size vector the enumeration tests every label word of length n. An injective self-map of Fin n uses each label once.",
+      "scope_and_credit": "The fixed target uses a labelled-block construction for the first request. The lucky statistic credited on page 25 to Avila, Ferroni and Morales treats the linear-chain case.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Empty tails supply no marks and a one-element cycle permits marks zero and one. The statistic is at most the sum of the excess sizes, which is at most n.",
+      "clause": "cycle-statistic",
+      "conclusion": "Only a cycle start stores its mark and it may take every value from zero through the cycle length. Each occupied block adds one to the index. Thus the enumerated fibres use precisely the stated statistic.",
+      "definitions": "A tail is parsed at its strict left-to-right record minima. The length counts through the last position before the next record minimum in that block, so it counts exactly one cycle.",
+      "dependencies": "ThawinrakInTail, thawinrakCycleStart and thawinrakCycleLength implement the encoding. Each cycle of length r contributes the factor 1+w+⋯+w^r from equation (38).",
+      "hypotheses": "An injective label word has distinct labels. Each cycle therefore has a unique least label, and writing cycles in descending order of those minima makes the record positions exactly the cycle starts.",
+      "nonvacuity": "Choosing mark zero at every cycle start is always allowed. On the full preorder on three labels an admissible size-three block permits marks zero and one on its single remaining label.",
+      "quantifiers": "For each size and label word, Lean tests every position of the mark vector. It sums the marks and the number of occupied block names and filters by the chosen index i.",
+      "scope_and_credit": "Proposition 4.11 supplies the cycle-weight expansion of R_k. The current construction uses those marks inside each named block as a model for the paper’s first request.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At t = 0 only the i = 0 term contributes, and the ordered remainders give n! objects in this fibre. For n = 0 each side is one at every t.",
+      "clause": "magic-basis-identity",
+      "conclusion": "Over the rationals, equality on all natural dilations gives equality of polynomials. The basis is triangular by lowest degree with diagonal one, so each fibre count equals n! times the paper’s c_i.",
+      "definitions": "The factor on the left is the product 1 through n. On the right, thawinrakObjectCount enumerates the triples of sizes, label words and mark vectors with a given statistic.",
+      "dependencies": "Equations (35), (37) and (38) give a route to proving the identity. A block of size k+1 contributes w k (k−1)! R_{k−1}(w) = (k+1)! T_k(w), which cancels its allocation denominator.",
+      "hypotheses": "Reflexivity gives the origin and every coordinate unit vector in Qτ, so the Ehrhart degree is n. The index range i ≤ n makes the natural subtraction n−i exact.",
+      "nonvacuity": "For a two-label chain, the single admissible nonempty block yields one object of index one. The scaled Ehrhart polynomial has this nonzero term in addition to the two constant-index objects.",
+      "quantifiers": "For each n and preorder, one fixed set of fibre counts supplies all terms i = 0 through n and is used at every nonnegative integral dilation t.",
+      "scope_and_credit": "A proof supplies one direct model for Thawinrak’s first request. A counterexample would rule out this model. The parking-word example and both extension requests retain their distinct mathematical meanings.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "2b38d88ecf46aac3bba2e8925fb305599e16f2ba6e7a7c1c23b132062743aefa",
+  "repository": "lean4human/L4H-20261209-083125-F0F2-ThawinrakPreorderPolytopeMagicCoefficients",
+  "reviewer_operation": "site-review-7yINj41kBW5kOwhOEbxM8hJovx3dr3TD1OCiTN8NaqM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Problem 6.4 first requests a direct combinatorial interpretation of all factorial-scaled magic coefficients of Qτ for arbitrary preorders. The frozen statement identifies the usual preorder polytope through its order ideals and counts all dilates, including zero. It fixes an explicit family of finite objects whose sizes are constrained by the preorder and whose marks are chosen from cycle lengths. These rules depend on no Ehrhart coefficients. One statistic gives all fibres and equality of the evaluations gives the exact coefficient identities. The first request can be answered by proving the identity for these objects. The author's parking-word statistic is illustrative, and the two extensions in the last phrase of the problem are separate requests beyond this target. A counterexample would rule out the particular construction.",
+  "source_digest": "efe8791127cbf69142f7cbe2fd75b936253a292e02e9590a82da6c4766345005",
+  "target_id": "proposition"
+}

@@ -24,6 +24,30 @@
           "value": "统一的组合模型说明预序如何约束 Ehrhart 多项式，并以对象计数解释系数的非负性和乘以阶乘后的整数性。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty ground set and the zero dilate each give a singleton lattice count. Empty block support yields n! index-zero objects, a two-label block has an empty cycle tail, and the index endpoints are both included.",
+        "correspondence": {
+          "conclusion": "For each preorder, the scaled lattice count at every natural dilation equals the magic-basis evaluation with the fixed fibre counts as its coefficients.",
+          "correspondence": "The finite filter gives the exact lattice count and the block and cycle encodings give unique representatives of the stated objects. Polynomial uniqueness converts the evaluation equality into the coefficient equalities for all indices.",
+          "definitions": "Equation (2) defines Qτ as the sum of the simplices of the principal upper filters. The order-ideal description on page 6 yields the lattice count. The frozen object model uses positive draconian excess sizes and marked permutation cycles.",
+          "hypotheses": "The target requires a finite reflexive and transitive relation and evaluates at every natural dilation. The Hall tests determine eligible objects from the preorder and do not restrict which preorders are quantified.",
+          "reviewer": "site-review-7yINj41kBW5kOwhOEbxM8hJovx3dr3TD1OCiTN8NaqM",
+          "scope": "The fixed construction addresses the first request for Qτ. The author gives parking words as an example. A proof answers the first request with this construction, and a counterexample would rule out this construction. The requests for Qτ(1,v) and P_G+[0,1]^n concern wider families.",
+          "source_statement": "Warut Thawinrak, arXiv:2612.13314v1, page 25, Problem 6.4 first requests a direct, natural combinatorial interpretation of n!c_i for every index in the magic expansion of Qτ. A statistic on a subset of Wτ is one example."
+        },
+        "dependencies": "The target imports Mathlib.Init. The correspondence uses the order-ideal description in §2.2, the draconian inequalities, uniqueness of a polynomial from its natural evaluations, and the unit triangular magic basis. Equations (35), (37) and (38) support the written proof route.",
+        "domains": "Fin n indexes the preorder and the labels. Subsets are finite indicators, lattice points are bounded natural-coordinate vectors, and mark values and their fibres are counted in natural numbers.",
+        "evidence": {
+          "audit_sha256": "8fc9a03ff32cb2fb01effe64e609dd9ccf2b3f3d6d26cec21ebac9e6d43a8fd3",
+          "owner_pull_request": 1,
+          "proposal_sha256": "2b38d88ecf46aac3bba2e8925fb305599e16f2ba6e7a7c1c23b132062743aefa"
+        },
+        "nonvacuity": "The equality preorder gives the cube and the empty block choice is always admitted. A two-label chain also admits a block of size two, so the identity relates positive-index fibres to the corresponding coefficients.",
+        "preparer": "site-publication-3ba0982cbb86f91e986b76fa6f41c3db87d3e49b",
+        "reviewer": "site-review-7yINj41kBW5kOwhOEbxM8hJovx3dr3TD1OCiTN8NaqM",
+        "source_sha256": "efe8791127cbf69142f7cbe2fd75b936253a292e02e9590a82da6c4766345005",
+        "target_digest": "e2d2264570e36f2f371f8742c28d0c5fb7afe9c33ac795c6fe2f425f39b1bded"
+      },
       "source": {
         "authors": [
           "Warut Thawinrak"
@@ -34,7 +58,7 @@
         "revision": "3ba0982cbb86f91e986b76fa6f41c3db87d3e49b",
         "sha256": "efe8791127cbf69142f7cbe2fd75b936253a292e02e9590a82da6c4766345005"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "e2d2264570e36f2f371f8742c28d0c5fb7afe9c33ac795c6fe2f425f39b1bded"
     }
   }
