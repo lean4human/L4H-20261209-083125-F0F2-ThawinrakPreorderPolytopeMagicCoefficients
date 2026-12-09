@@ -9,5 +9,33 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-083125-F0F2-ThawinrakPreorderPolytopeMagicCoefficients",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For an arbitrary preorder $\\tau$ on $[n]$, write $\\operatorname{Ehr}(Q_\\tau,t)=\\sum_{i=0}^n c_i t^i(1+t)^{n-i}$. Find a direct, natural combinatorial interpretation of the nonnegative integers $n!c_i$ for all $0\\le i\\le n$. For instance, find a natural statistic on a subset of the $\\tau$-parking words $W_\\tau$ whose value-$i$ fibre has size $n!c_i$. This is the first request in Problem 6.4.",
+          "title": "Thawinrak Problem 6.4 on combinatorial interpretations of preorder polytope magic coefficients",
+          "value": "A common combinatorial model for all coefficients records how the preorder constrains the Ehrhart polynomial and turns coefficient nonnegativity and factorial-scaled integrality into an object count."
+        },
+        "zh": {
+          "statement": "设 $\\tau$ 是 $[n]$ 上的任意预序，将 $Q_\\tau$ 的 Ehrhart 多项式写成 $\\operatorname{Ehr}(Q_\\tau,t)=\\sum_{i=0}^n c_i t^i(1+t)^{n-i}$。为所有 $0\\le i\\le n$ 的非负整数 $n!c_i$ 给出直接、自然的组合解释。例如，可在 $\\tau$-停车词集合 $W_\\tau$ 的一个子集上构造自然统计量，使取值为 $i$ 的词恰有 $n!c_i$ 个。这是问题 6.4 的第一问。",
+          "title": "Thawinrak 问题 6.4 中预序多面体魔术系数的组合解释",
+          "value": "统一的组合模型说明预序如何约束 Ehrhart 多项式，并以对象计数解释系数的非负性和乘以阶乘后的整数性。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Warut Thawinrak"
+        ],
+        "locator": "§6, Problem 6.4, first request for the preorder polytope Qτ, printed and PDF p. 25",
+        "path": "README.md",
+        "prior_credit": "Thawinrak poses the general question in the cited version. His Corollary 1.2 establishes positivity for these polytopes. Problem 6.4 credits N. Avila, L. Ferroni and A. H. Morales for the lucky-statistic interpretation in the linear-chain case. The present labelled-block construction uses Thawinrak’s Lemma 4.7, equation (37) and Proposition 4.11.",
+        "revision": "3ba0982cbb86f91e986b76fa6f41c3db87d3e49b",
+        "sha256": "efe8791127cbf69142f7cbe2fd75b936253a292e02e9590a82da6c4766345005"
+      },
+      "state": "preparing",
+      "target_digest": "e2d2264570e36f2f371f8742c28d0c5fb7afe9c33ac795c6fe2f425f39b1bded"
+    }
+  }
 }
